@@ -27,64 +27,69 @@ It's possible to create and edit Grafana dashboards directly within the website.
 
 This sub-section introduces each of those approaches.
 
+Grafana updates may cause the interface to diverge from this guide, if so check the [latest Grafana documentation](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard).
+
 
 ### Creation with AI and MCP (Model Context Protocol)
-
+<!-- https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard/ -->
 
 ### Manual Changes
 
 
 ### Using Grafana's Gallery
 
-Grafana hosts a [collection of several thousand dashboards](https://grafana.com/grafana/dashboards/) on their website which can be added and used on your local Grafana instance. Sadly however most of these dashboards are not operationally useful, visualising most if/not all metrics reported by a given exporter or not related to HPC. So you're unlikely to use these shared dashboards directly, but they can provide a quick way to copy dashboard components that are relevant to one you are building.
+Grafana hosts a [collection of several thousand dashboards](https://grafana.com/grafana/dashboards/) on its website, which can be imported into your local Grafana instance. Unfortunately, many of these dashboards are not directly useful for HPC monitoring. Some attempt to visualise almost every metric reported by a particular exporter, while others focus on services or infrastructure unrelated to HPC.
 
-To copy a component from an example dashboard, first you need to add that dashboard to your Grafana instance.
+As a result, you are unlikely to use most shared dashboards directly. However, they can be a valuable resource when building your own, providing ready-made examples of panels, queries and visualisations that can be copied and adapted to suit your requirements.
 
-1. Locate a relevant dashboard on [Grafana's website](https://grafana.com/grafana/dashboards/), and open it's page
-2. Select "Copy ID to clipboard" from the right-hand menu. (Figure 5)
+To copy a component from an example dashboard, you first need to import that dashboard into your Grafana instance.
+
+1. Locate a relevant dashboard on [Grafana's website](https://grafana.com/grafana/dashboards/) and open it's page
+2. Select **Copy ID to clipboard** from the menu on the right-hand side. (Figure 5)
 
 
 <!-- @todo High chance this breaks the numbering -->
 <div class="img-box" markdown>
 ![A screenshot of the page Better NVIDIA DGXM Dashboard on Grafana's website. https://grafana.com/grafana/dashboards/22515-nvidia-dcgm-dashboard/](../../assets/images/monitoring/grafana-market-download.png)
-An example dashboard that can be downloaded from Grafana's website. The Copy ID to clipboard button has been marked with a red circle.
+An example dashboard available from Grafana's website. The Copy ID to clipboard button has been highlighted with a red circle.
 </div>
 *Figure 5*
 
-3. Inside Grafana, open the dashboards menu and select "Import Dashboard" in the drop down menu from "New".
-    - On the training docker, this should open at [http://127.0.0.1:3000/dashboard/import](http://127.0.0.1:3000/dashboard/import)
-4. Paste the copied dashboard's id into the Dashboard URL field and click "Load"
-    - This will reload the form, automatically filled in from Grafana's website.
-5. Select the Prometheus data source
-    - This may not be filled by default if you have multiple Prometheus instances configured.
-6. (Optional) Change the dashboard's name and/or folder, so that it is clearly marked as not in use.
-7. Click "Import" at the bottom of the form.
-    - This will then open the copied dashboard.
+3. Inside Grafana, open the **Dashboards** menu and select **New**, then **Import Dashboard**.
+    - On the training Docker instance, this should open directly at [http://127.0.0.1:3000/dashboard/import](http://127.0.0.1:3000/dashboard/import)
+4. Paste the copied dashboard ID into the **Dashboard URL** or **ID** field and click **Load**.
+    - Grafana will retrieve the dashboard definition and populate the import form.
+5. Select the **Prometheus data source**.
+    - This may not be selected automatically, particularly if you have multiple Prometheus instances configured.
+6. (Optional) Change the dashboard's name and/or folder so that it is clearly identifiable as an imported example rather than one intended for operational use.
+7. Click **Import** at the bottom of the form.
+    - Grafana will import the dashboard and open it.
 
-With the imported dashboard open, it's now possible to copy components to a different dashboard.
+With the example dashboard imported and open, you can now copy individual panels into your own dashboards.
 
-8. Hover the selected component, and a triple colon(?) will appear in the top right corner. Clicking this opens a context menu, select "More..." and "Copy". (Figure 6)
+8. Hover over the panel you wish to copy. A three-dot menu icon will appear in its top-right corner. Open this menu, select **More...**, then **Copy**. (Figure 6)
 
 <!-- @todo High chance this breaks the numbering -->
 <div class="img-box" markdown>
 ![A screenshot of the context menus of a dashboard component, leading to the copy option.](../../assets/images/monitoring/grafana-copy-component.png)
-The copy option, within a dashboard component's context menu.
+The Copy option within a panel's context menu.
 </div>
 *Figure 6*
 
-9. Open the dashboard you wish to add the component to, and select "Edit" in the top right corner
-10. Select the "+" button to add a new element. (Figure 7)
+9. Open the dashboard you wish to add the panel to, and select **Edit** in the top-right corner.
+10. Select the **+** button to add a new element. (Figure 7)
 
 <!-- @todo High chance this breaks the numbering -->
 <div class="img-box" markdown>
 ![A screenshot of the right-hand sidebar menu when editing a dashboard, with the plus icon button hovered to display the "add new element" tooltip.](../../assets/images/monitoring/grafana-add-new-element.png)
-The add new element option, from the edit-dashboard page.
+The Add new element option when editing a dashboard.
 </div>
 *Figure 7*
 
-11. Select "Paste Panel" under the Panel heading.
-12. (optional) Edits can now be made to the panel such as updating the name, description or visualisation.
+11. Under the **Panel** heading, select **Paste panel**.
+12. The copied panel will now appear on your dashboard. You can edit it as required, including changing its title, description, query or visualisation.
 
+**Important:** A copied panel may not work immediately. Its queries, metric names, labels and data source configuration may have been written for a different environment or exporter version. Check that the queries return the expected data and adapt them to your own metrics before relying on the panel. Once you're happy with the result, save your dashboard.
 
 <!--
     - Brief Intro to manual approaches
