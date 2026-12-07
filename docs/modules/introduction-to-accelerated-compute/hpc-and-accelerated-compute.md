@@ -36,7 +36,7 @@ This CPU has 4 cores
 
 </div>
 
-*Figure 1.1: Source:*
+*Figure 1.1: Source:* [ Physical CPU with 4 cores](https://commons.wikimedia.org/wiki/File:MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg?)
 
 This means that it can do four things at once. 
 
@@ -51,7 +51,7 @@ To add these lists together we can start by adding 4 and 7. Let’s send them to
 
 
 </div>
-*Figure 1.2: Source:*
+*Figure 1.2: Source:* [4 cores](https://commons.wikimedia.org/wiki/File:MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg?)
 
 Let’s send other calculations to them: 
 
@@ -66,7 +66,7 @@ Let’s send other calculations to them:
 
 
 </div>
-*Figure 1.3: Source:*
+*Figure 1.3: Source:* [4 cores](https://commons.wikimedia.org/wiki/File:MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg?)
 
 
 The four cores are all now busy doing work. 
@@ -79,7 +79,7 @@ As soon as one core has finished its first piece of work, we can send over the n
 
 
 </div>
-*Figure 1.4: Source:*
+*Figure 1.4: Source:* [4 cores](https://commons.wikimedia.org/wiki/File:MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg?)
 
 
 You will notice that it’s not exactly four times faster, but it is faster. 
@@ -176,7 +176,7 @@ Over the last 25 years they have become much more powerful and flexible.
 
 
 </div>
-*Figure 1.5: Source:* 
+*Figure 1.6: Source:* [ASUS R7360-OC-2GD5 – Product Datasheet (Farnell)](https://www.farnell.com/datasheets/1955545.pdf?)
 
 
 GPUs (Graphics Processing Units) were originally designed to draw images on screens, especially for games. An HD screen has around 2 million pixels, and the computer needs to decide the colour of each pixel, many times per second. 
@@ -192,7 +192,7 @@ To do this efficiently:
 
 
 </div>
-*Figure 1.6: Source:*
+*Figure 1.7: Source:* adapted from [Matt Williams](https://docs.google.com/presentation/d/1K3CF_oC3lNdDxHWBiXXSMq8E-LSAE9FjRQDlCDIxxdo/edit?slide=id.g742e3e7cd_1_16#slide=id.g742e3e7cd_1_16).
 
 
 The image above shows how we might write a GPU program in Python. The function takes arguments about a single pixel and gives an output. The GPU will automatically run this function for every pixel at (almost) the same time. 
