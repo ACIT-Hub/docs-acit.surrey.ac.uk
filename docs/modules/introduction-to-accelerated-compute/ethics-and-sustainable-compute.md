@@ -176,4 +176,4 @@ Suggested next steps:
     - Software supply chain security 
     - Physical security 
 
-You may also like to join one of the upcoming ACIT Hub events or watch a webinar recording. 
+You may also like to join one of the [upcoming ACIT Hub events or watch a webinar recording](https://acit.surrey.ac.uk/events.html). 
