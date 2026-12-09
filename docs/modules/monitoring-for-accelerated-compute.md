@@ -1,3 +1,4 @@
 # Monitoring for Accelerated Compute
 
-Monitoring and observability for accelerated compute infrastructure.
+!!! info "Coming soon"
+    This module is currently under development. Please check back soon.
