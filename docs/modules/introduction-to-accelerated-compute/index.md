@@ -17,16 +17,16 @@ This module introduces the foundations of accelerated computing for the Research
     - Describe what high-performance computing (HPC) is and explain what GPUs are used for. 
     - Discuss the role of a Research Infrastructure Engineer and how it differs from other sysadmin roles. 
     - Outline some common tasks undertaken by junior RIEs related to accelerated compute. 
-    - Discuss key ethics and sustainability considerations relevant to RIE work
+    - Discuss key ethics and sustainability considerations relevant to RIE work.
 
 ???+ tip "Competencies"
     This module supports the development of levels 1-2 of the following [DIRECT skills](https://directframework.com/framework/skills_and_competencies/): 
     
     - Hardware systems. 
     - Cluster infrastructure. 
-    - Cluster management . 
+    - Cluster management. 
   
-To discover more about the kind of skills required by junior RIEs, explore our [junior RIE job profile](https://acit2.surrey.ac.uk/job-profile-research-infrastructure-engineer/).
+To discover more about the kind of skills required by junior RIEs, explore our [junior RIE job profile](https://acit2.surrey.ac.uk/job-profile-junior-research-infrastructure-engineer/).
 
 ## Sections
 

@@ -34,9 +34,9 @@ A typical workflow might look like this:
 **4. Create the Slurm account / association** 
 
   - Use tools such as Ansible playbooks or Slurm commands to:  
-  - Create a Slurm account or association (e.g. tied to a project or PI). 
-  - Add the user to the correct Slurm account and QoS/partition access. 
-  - Check that the user appears in Slurm accounting (e.g. via sacctmgr show user). 
+      - Create a Slurm account or association (e.g. tied to a project or PI). 
+      - Add the user to the correct Slurm account and QoS/partition access. 
+      - Check that the user appears in Slurm accounting (e.g. via sacctmgr show user). 
   
 **5. Add access to related services** 
 
@@ -295,6 +295,8 @@ As you progress, you will move from following existing runbooks and instructions
 
 ### 8. Try it yourself: RIE scenarios 
 
+The following three scenarios give you the opportunity to test what you have learnt so far about some common RIE tasks and working with users. 
+
 **Scenario 1: GPU job pending** 
 ![h5p](scenario-gpu-job-pending.h5p)
 
@@ -304,3 +306,5 @@ As you progress, you will move from following existing runbooks and instructions
 
 **Scenario 3: Account creation**
 ![h5p](scenario-account-creation-3.h5p)
+
+How does ethics and sustainability relate to the role of an RIE? Continue to the final page of this module to find out.

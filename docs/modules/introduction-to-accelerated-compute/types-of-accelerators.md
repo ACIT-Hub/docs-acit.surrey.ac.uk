@@ -51,3 +51,4 @@ When choosing GPUs, RIEs and architects consider:
     - **Memory needs **and how many GPUs per node. 
     - **Interconnects **(e.g. NVLink, InfiniBand) and latency. 
   
+Now you know the about HPC and accelerated compute, let's move on to think about the role of a research infrastructure engineer.
