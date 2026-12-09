@@ -27,11 +27,10 @@ Depending on where you work and the focus of the role, RIEs may be called one of
 
 
 </div>
-*Figure 1.7* [What does a Research Infrastructure Engineer do ?](https://www.turing.ac.uk/research/research-engineering/join-us/what-does-research-computing-engineer-do-turing)
 
 
 
-**How does the RIE role compare to similar roles outside of research?**
+## How does the RIE role compare to similar roles outside of research?
 
 As the ‘R’ in RIE stands for ‘research’ it must be key to the role! 
 

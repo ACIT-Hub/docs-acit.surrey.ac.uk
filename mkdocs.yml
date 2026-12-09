@@ -1,9 +1,9 @@
-site_name: Accelerated Compute Infrastructure Documentation
+site_name: Accelerated Compute Infrastructure Training
 site_url: https://training-acit.surrey.ac.uk
-site_description: Documentation to help you learn, operate and understand research computing infrastructure.
+site_description: Training to help you learn, operate and understand research computing infrastructure.
 
 theme:
-  logo: assets/images/ACIT_logo_white_background.png
+  logo: assets/images/ACIT_logo_white.png
   favicon: assets/images/acit-favicon.png
   name: material
   palette:

@@ -36,7 +36,7 @@ This CPU has 4 cores
 
 </div>
 
-*Figure 1.1: Source:* [ Physical CPU with 4 cores](https://commons.wikimedia.org/wiki/File:MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg?)
+*Figure 1.1: Source: adapted from [Matt Williams](https://docs.google.com/presentation/d/1K3CF_oC3lNdDxHWBiXXSMq8E-LSAE9FjRQDlCDIxxdo/edit?slide=id.g742e3e7cd_1_16#slide=id.g742e3e7cd_1_16).*
 
 This means that it can do four things at once. 
 
@@ -51,7 +51,7 @@ To add these lists together we can start by adding 4 and 7. Let’s send them to
 
 
 </div>
-*Figure 1.2: Source:* [4 cores](https://commons.wikimedia.org/wiki/File:MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg?)
+*Figure 1.2: Source: adapted from [Matt Williams](https://docs.google.com/presentation/d/1K3CF_oC3lNdDxHWBiXXSMq8E-LSAE9FjRQDlCDIxxdo/edit?slide=id.g742e3e7cd_1_16#slide=id.g742e3e7cd_1_16).*
 
 Let’s send other calculations to them: 
 
@@ -66,7 +66,7 @@ Let’s send other calculations to them:
 
 
 </div>
-*Figure 1.3: Source:* [4 cores](https://commons.wikimedia.org/wiki/File:MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg?)
+*Figure 1.3: Source: adapted from [Matt Williams](https://docs.google.com/presentation/d/1K3CF_oC3lNdDxHWBiXXSMq8E-LSAE9FjRQDlCDIxxdo/edit?slide=id.g742e3e7cd_1_16#slide=id.g742e3e7cd_1_16).*
 
 
 The four cores are all now busy doing work. 
@@ -79,7 +79,7 @@ As soon as one core has finished its first piece of work, we can send over the n
 
 
 </div>
-*Figure 1.4: Source:* [4 cores](https://commons.wikimedia.org/wiki/File:MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg?)
+*Figure 1.4: Source: adapted from [Matt Williams](https://docs.google.com/presentation/d/1K3CF_oC3lNdDxHWBiXXSMq8E-LSAE9FjRQDlCDIxxdo/edit?slide=id.g742e3e7cd_1_16#slide=id.g742e3e7cd_1_16).*
 
 
 You will notice that it’s not exactly four times faster, but it is faster. 
@@ -192,12 +192,12 @@ To do this efficiently:
 
 
 </div>
-*Figure 1.7: Source:* adapted from [Matt Williams](https://docs.google.com/presentation/d/1K3CF_oC3lNdDxHWBiXXSMq8E-LSAE9FjRQDlCDIxxdo/edit?slide=id.g742e3e7cd_1_16#slide=id.g742e3e7cd_1_16).
+*Figure 1.7: Source: adapted from [Matt Williams](https://docs.google.com/presentation/d/1K3CF_oC3lNdDxHWBiXXSMq8E-LSAE9FjRQDlCDIxxdo/edit?slide=id.g742e3e7cd_1_16#slide=id.g742e3e7cd_1_16).*
 
 
 The image above shows how we might write a GPU program in Python. The function takes arguments about a single pixel and gives an output. The GPU will automatically run this function for every pixel at (almost) the same time. 
 
-However, compared to most CPUs, which have between 4 and 16 cores, the latest GPUs have nearly 7,000 cores. Each core is much simpler though see,
+However, compared to most CPUs, which have between 4 and 16 cores, the latest GPUs have nearly 7,000 cores. Each core is much simpler though, watch this video to learn more: 
 [https://www.youtube.com/watch?v=_O9WXzE65dM&t=2s](https://www.youtube.com/watch?v=_O9WXzE65dM&t=2s).
 
 This same idea can be transferred to outputs other than colour. The output can be any number. 
@@ -227,8 +227,11 @@ Over time, people realised this idea could be used for general‑purpose computa
         - When users ask for GPUs, you need to understand what GPUs are good at (many similar calculations) and when they might be overkill. 
         - When planning new hardware or advising on resource requests, you need to know the difference between CPU‑heavy and GPU‑heavy workloads. 
 
-## 5. Exercises/Test your learning
+## 5. Test your learning
+
+Use what you have learnt so far to answer these four questions:
 
 ![h5p](compute-type-quiz_1.h5p)
+
 
 In this section you have started to learn about GPUs, a type of accelerator. Continue to the next section where we will explore accelerators in more detail, including different types of accelerators and the implications of accelerator choice. 
