@@ -53,7 +53,7 @@ Create a new branch:
 git checkout -b your-branch-name
 ```
 
-Make your changes — add or edit `.md` files under `docs/`. If you add a new page, add it to the `nav` section in `mkdocs.yml`.
+Make your changes or edit `.md` files under `docs/`. If you add a new page, add it to the `nav` section in `mkdocs.yml`.
 
 Preview locally:
 
