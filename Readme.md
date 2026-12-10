@@ -1,4 +1,4 @@
-# Contributing to the ACIT Training Materials 
+# Setting up the ACIT Training Materials 
 
 Documentation site for Research Infrastructure Engineering training, built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/).
 
