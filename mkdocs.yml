@@ -6,6 +6,9 @@ theme:
   logo: assets/images/ACIT_logo_white.png
   favicon: assets/images/ACIT_logo_square.png
   name: material
+  font:
+    text: Nunito
+    code: JetBrains Mono
   palette:
     - scheme: default
       primary: custom
