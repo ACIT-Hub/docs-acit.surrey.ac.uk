@@ -4,8 +4,11 @@ site_description: Training to help you learn, operate and understand research co
 
 theme:
   logo: assets/images/ACIT_logo_white.png
-  favicon: assets/images/acit-favicon.png
+  favicon: assets/images/ACIT_logo_square.png
   name: material
+  font:
+    text: Nunito
+    code: JetBrains Mono
   palette:
     - scheme: default
       primary: custom
