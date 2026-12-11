@@ -20,6 +20,7 @@ cd docs-acit.surrey.ac.uk
 
 Create and activate a virtual environment:
 
+On MacOS/linux :
 ```bash
 python3 -m venv venv
 source venv/bin/activate
