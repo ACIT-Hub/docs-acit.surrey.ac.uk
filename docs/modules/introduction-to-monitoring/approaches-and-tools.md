@@ -50,7 +50,11 @@ As the name implies, [node exporter](https://github.com/prometheus/node_exporter
 
 ### SLURM Exporter
 
-Whilst you could manually probe SLURM for scheduler metrics, [SLURM exporter](https://github.com/sckyzo/slurm_exporter) exposes all the information you might want from the scheduler, alongside some sample Grafana dashboards.
+Whilst you could manually probe SLURM for scheduler metrics, [SLURM exporter](https://github.com/sckyzo/slurm_exporter) exposes metrics to provide a high-level overview of your SLURM scheduler, alongside some sample Grafana dashboards.
+
+### SLURM Job Exporter
+
+In addition to the above SLURM exporter, [SLURM Job Exporter](https://github.com/guilbaults/slurm-job-exporter) reports usage metrics labelled by account, user and JobID. Great for identify outlier jobs and users.
 
 ### NVIDIA DCGM (GPU) Exporter 
 
@@ -73,11 +77,20 @@ The file systems used by a cluster, such as Lustre, will have exporters to monit
 
 Writing a small script to export data may also be carried out due to it’s simplicity.  Prometheus provides a [Python package](https://github.com/prometheus/client_python), making it possible to write an exporter in less than 10 lines of code. 
 
-This can be great if you’re using small external sensors, to monitor server room metrics such as temperature and capacity which don’t have native exporters. Some clusters will monitor the room temperature, as it may become necessary to shutdown a cluster during heat waves if the cooling is unable to cope. 
+This can be great if you’re using small external sensors, to monitor server room metrics such as temperature and capacity which don’t have native exporters. Some clusters will monitor the room temperature, as it may become necessary to shutdown a cluster during heat waves if the cooling is unable to cope.
+
 
 -------------
 
-The above summary is not exhaustive, other hardware solutions will normally have exporters which can be installed to monitor them, likewise in some cases there are multiple suitable exporters. 
+The above summary is not exhaustive, other hardware solutions will normally have exporters which can be installed to monitor them, likewise in some cases there are multiple suitable exporters and it may be necessary to carefully consider which offers the most useful metrics.
+
+In particular, most exporters will not provide user-centric metrics, resource utilisation broken down by user, something many would consider relevant to a shared HPC system. To receive such metrics, it will likely be necessary to calculate them manually within a bespoke exporter script.
+
+
+???+ tip "Exporter Security"
+  Exporters work by hosting a small web server with a `/metrics` path, which can be scraped by Prometheus. Although this should act as a static website, this may create security concerns, particularly if an exporter requires running as root.
+  
+  A best practice to reduce concerns can be to blacklist access to the port the exporter is running on to all IPs except for the Prometheus' server.
 
 ## Grafana
 
@@ -137,7 +150,7 @@ For longer timescales, capacity planning, trend analysis, historical comparisons
 
 - Keeps the operational Prometheus instances lightweight and responsive.
 - Allows you to retain metrics for months or years.
-- Lets you reduce resolution or drop less-important series after the operational window (for example, keep 15 second data for 2 weeks, then downsample to 5-minute or 1-hour data).
+- Lets you downsample or drop less-important series after the operational window (for example, keep 15 second data for 2 weeks, then downsample to 5-minute or 1-hour data).
 - Enables centralised views across multiple clusters or sites.
 
 **Common destinations**
@@ -146,12 +159,14 @@ Remote write endpoints vary by site, but typical choices include:
 
 - The same or a separate VictoriaMetrics instance (very common in research and HPC environments because of its efficiency at scale).
 - Grafana Mimir (or the older Cortex project).
-- Thanos Receive, which can then store data in object storage (S3, Ceph, etc.).
+- Thanos Receive, which can then downsample and store data in object storage (S3, Ceph, etc.).
 - Cloud-managed services or another Prometheus instance configured as a receiver.
 
 You can also apply relabelling rules on the remote-write path to drop or rewrite metrics before they leave the local system, further controlling volume and cost.
 
 Remote write is optional for small systems but becomes almost essential once you move beyond a handful of nodes. The exact architecture (single long-term store, multi-tenant Mimir, Thanos + object storage, etc.) will differ between facilities; the important idea is that the local high-resolution "operational" store and the long-term store are deliberately separated. This may then also be linked back into the same or a different instance of Grafana.
+
+<!-- VictoriaMetrics appears able to downsample via stream-aggregation before sending to remote write, Prometheus cannot so would need to use Thanos as storage to provide the downsampling. -->
 
 ## Keypoints
 

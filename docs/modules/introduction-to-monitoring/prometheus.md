@@ -111,6 +111,11 @@ Within this block it's possible to override the global defaults, such as `scrape
     
     *Things will be a little bit different if the cluster version of Victoria Metrics is being used, so check with your team to understand your local configuration.*
 
+Prometheus can also be configured to automatically scrape a DNS record to automatically add and update new scrape targets as new records appear. This may be used in some systems, with a large volume of nodes, to automatically provision nodes into the monitoring stack when they are setup.
+
+Configuration for DNS-based discovery lives under the [`dns_sd_config`](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#dns_sd_config) property of the Prometheus’ configuration. Other facilities for automatically adding scrape targets are also available, each suffixed with `_sd_config`.
+
+
 ## Querying Metrics with PromQL
 
 

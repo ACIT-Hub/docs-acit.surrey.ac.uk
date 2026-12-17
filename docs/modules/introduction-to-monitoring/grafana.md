@@ -33,9 +33,6 @@ Grafana updates may cause the interface to diverge from this guide, if so check 
 ### Creation with AI and MCP (Model Context Protocol)
 <!-- https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard/ -->
 
-### Manual Changes
-
-
 ### Using Grafana's Gallery
 
 Grafana hosts a [collection of several thousand dashboards](https://grafana.com/grafana/dashboards/) on its website, which can be imported into your local Grafana instance. Unfortunately, many of these dashboards are not directly useful for HPC monitoring. Some attempt to visualise almost every metric reported by a particular exporter, while others focus on services or infrastructure unrelated to HPC.
@@ -95,6 +92,68 @@ The Add new element option when editing a dashboard.
     - Brief Intro to manual approaches
     - AI MCP efficiency
 -->
+
+### Manual Changes
+
+Although Grafana's Gallery provides a useful starting point, you will often need to create or modify panels to suit your own monitoring requirements. This might involve visualising a metric that isn't covered by an existing dashboard, adapting a query to use metrics from your own exporters, or changing how existing information is presented.
+
+Grafana makes this relatively straightforward through its built-in panel editor. Each panel combines a data query, which determines what information is retrieved, with a visualisation, which determines how that information is displayed.
+
+**Creating a New Panel**
+
+To create a new panel, open the dashboard you wish to modify and enter edit mode.
+
+1. Select **Edit** in the top-right corner of the dashboard.
+2. Select the + button and choose **Add** visualization.
+3. Select the Prometheus data source that contains the metrics you wish to visualise.
+4. Grafana will open the panel editor, where you can configure the query and visualisation.
+
+The panel editor is split into several areas:
+
+* **Query editor**: Defines which metrics to retrieve and how they should be processed. When using Prometheus, this is where PromQL expressions are entered.
+* **Visualisation**: Determines how the returned data is presented, for example as a time series graph, gauge, stat or table.
+* **Panel options**: Controls the panel's title, description, units, thresholds and other display settings.
+
+Once configured, the panel can be previewed to check that it displays the expected information. Select **Apply** to add it to the dashboard, then save the dashboard to retain your changes.
+
+**Choosing a Suitable Visualisation**
+
+The choice of visualisation should be guided by the question the panel is intended to answer. Different visualisations are better suited to different types of information.
+
+Some commonly useful visualisations for HPC monitoring include:
+
+- **Time series**: Useful for understanding how a metric changes over time. Particularly useful for CPU utilisation, memory consumption, network traffic and storage throughput.
+- **Stat**: Displays a single value, often with an optional comparison or colour indicator. Useful for showing the current number of available nodes, running jobs or total cluster utilisation.
+- **Gauge**: Displays a value relative to a defined range. Useful for showing resource utilisation or filesystem capacity.
+- **Bar Chart**: Useful for comparing values across different categories, such as resource consumption between compute nodes or job queues.
+- **Table**: Presents multiple metrics and their associated labels in rows and columns. Particularly useful when comparing individual nodes or identifying which systems are reporting unusual values.
+
+The aim is not to use as many different visualisations as possible, but to choose the format that makes the information easiest to interpret. For example, a time series graph is generally more useful than a gauge when investigating whether a node has been experiencing intermittent periods of high CPU utilisation. Whereas a gauge can be used to provide a fast view of the instantaneous value or a calculated average over the past few minutes.
+
+!!! tip "A note on PromQL"
+    When creating or updating panels using Prometheus, the query is often the most important part of the configuration. Grafana provides a query editor, but it does not automatically know which metrics are relevant to your monitoring requirements.
+
+    You will therefore need some familiarity with the metrics exposed by your exporters and the PromQL language used to retrieve and manipulate them.
+
+    For example, consider the `node_cpu_seconds_total` metric exposed by the Node Exporter. This is a counter that records the cumulative amount of time each CPU core has spent in different operating modes, such as idle, user and system.
+
+    Simply plotting this metric would not be particularly useful, as its value continually increases. Instead, we can use PromQL's `rate()` function to calculate how quickly the counter is increasing over a given period.
+
+    To calculate CPU utilisation, we can look specifically at the time spent idle and subtract this from 1:
+
+    ```promql
+    100 * (1 - avg by (instance) (
+      rate(node_cpu_seconds_total{mode="idle"}[5m])
+    ))
+    ```
+
+    This query calculates the average CPU utilisation across all cores on each node, expressed as a percentage. The `avg by (instance)` aggregation combines the results from individual CPU cores, while `[5m]` specifies that the rate should be calculated over a five-minute window.
+
+    The resulting time series can be displayed in Grafana as a percentage, providing a useful high-level overview of CPU utilisation across the cluster.
+
+    *This is an important distinction: Grafana is responsible for retrieving and presenting the data, while PromQL determines how much of that data is selected and how it is interpreted.*
+
+    *As you become more familiar with the available metrics and PromQL, you can build increasingly useful panels tailored to the specific questions your dashboards need to answer.*
 
 ## Real-world Accelerated Compute Dashboards
 

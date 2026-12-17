@@ -63,3 +63,9 @@ This module introduces the fundamentals of monitoring from an RIE perspective. Y
     [ Go to section](grafana.md)
 
 <!-- 5. Using Metrics?? -->
+
+
+## Acknowledgements
+
+Content in this course came together from conversations with many RIEs at ACIT-Hub co-design days, and meetings with Steve Kirk (Sheffield) and Mark Dixon (Durham).
+
