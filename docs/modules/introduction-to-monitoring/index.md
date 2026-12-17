@@ -31,7 +31,7 @@ This module introduces the fundamentals of monitoring from an RIE perspective. Y
 
 
 ???+ warning "Exercise Requirements"
-    In order to complete the practical exercises within this training, access to a machine where docker containers can be executed in required. A small `docker-compose.yml` and associated monitoring configurations are provided in the first exercise where this environment is setup.
+    In order to complete the practical exercises within this training, access to a machine where docker containers can be executed in required. A small `docker-compose.yml` and associated monitoring configurations are provided in the first exercise where this environment is setup. However, if you do not have access to these requirements, there is still lots to learn by reviewing the content and examples in this module.
 
 
 ## Sections
