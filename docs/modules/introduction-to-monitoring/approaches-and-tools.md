@@ -10,7 +10,7 @@ By the end of this chapter, you will be able to:
 
 ## How is Monitoring Performed?
 
-Monitoring generally involves a full software stack. Multiple exporters, collect and export different metrics from a cluster, metrics are gathered and collated in a monitoring database, which can then be visualised and alert conditions configured via a dashboard. 
+Monitoring generally involves a full software stack. Multiple exporters collect and export different metrics from a cluster, metrics are gathered and collated in a monitoring database, which can then be visualised and alert conditions configured via a dashboard. 
 
 These three components can be interchangeable, however most HPC has now standardised around a Prometheus monitoring database, with Grafana dashboards. Prometheus has a wide range of supported exporters to cover most typical metrics and Grafana can consume data from a wide range of sources in addition to Prometheus. More recently Victoria Metrics has appeared as a challenger to Prometheus, however it is compatible with Prometheus' exporters and supports the same query language, so the skills taught within this course are transferable.
 
@@ -75,7 +75,7 @@ The file systems used by a cluster, such as Lustre, will have exporters to monit
 
 ### Bespoke Exporters
 
-Writing a small script to export data may also be carried out due to it’s simplicity.  Prometheus provides a [Python package](https://github.com/prometheus/client_python), making it possible to write an exporter in less than 10 lines of code. 
+Writing a small script to export data may also be carried out due to its simplicity. Prometheus provides a [Python package](https://github.com/prometheus/client_python), making it possible to write an exporter in less than 10 lines of code. 
 
 This can be great if you’re using small external sensors, to monitor server room metrics such as temperature and capacity which don’t have native exporters. Some clusters will monitor the room temperature, as it may become necessary to shutdown a cluster during heat waves if the cooling is unable to cope.
 
@@ -96,7 +96,7 @@ In particular, most exporters will not provide user-centric metrics, resource ut
 
 Dashboards provide a centralised, visual overview of the live and historical metrics collected by your system. Rather than searching through individual metrics and graphs, bespoke dashboards bring together the most relevant information in easily interpretable formats, making it easier to assess system health, identify performance issues, and investigate potential problems.
 
-For example, if a user reports an issue that suggests a compute node may be behaving abnormally, the relevant dashboard can be reviewed to quickly determine whether the available metrics support the report. Without a suitable dashboard, investigating the issue could require multiple queries across different metrics, making the process more time-consuming and less straightforward.
+For example, if a user reports an issue that suggests a compute node may be behaving abnormally, the relevant dashboard can be reviewed to quickly determine whether the available metrics support the report. Without a suitable dashboard, investigating the issue could require multiple queries across different metrics, making the process more time consuming and less straightforward.
 
 <!-- @todo Replace this with a submit case-study dashboard -->
 <div class="img-box" markdown>
@@ -107,7 +107,7 @@ An example Grafana Dashboard from a HPC system.
 
 Grafana is a widely used query and visualisation front-end, which allows users to import metrics from Prometheus and other sources and configure bespoke dashboards with a large range of visualisation components to meet requirements. It does not collect or store any metrics itself.
 
-In addition to building dashboards from scratch, it is possible to import (and modify) dashboards. Public dashboard, available from [Grafana's website](https://grafana.com/grafana/dashboards/) are sometimes imported as starting points, but they are often too general (showing every metric an exporter provides) and are typically customized to surface only the most actionable information for a given system or team.
+In addition to building dashboards from scratch, it is possible to import (and modify) dashboards. Public dashboard, available from [Grafana's website](https://grafana.com/grafana/dashboards/) are sometimes imported as starting points, but they are often too general (showing every metric an exporter provides) and are typically customised to surface only the most actionable information for a given system or team.
 
 Grafana can also be used to configure alert conditions. Grafana-managed alerts are particularly useful when metrics come from sources beyond Prometheus. In addition, Grafana can display and help manage Prometheus alert rules.
 
@@ -116,7 +116,7 @@ Despite its front-end focus, both Grafana dashboards and alerting rules can be e
 
 !!! question "Exercise 1: Setup"
 
-    *This exercise will walk you through running a set of docker containers to host a small local monitoring stack for learning. It's important we set it up early, so that metrics have time to gather that can be queried later on.*
+    *This exercise will walk you through running a set of docker containers to host a small local monitoring stack for learning. It's important we set it up early, so that metrics have time to gather so that they can be queried later on.*
     
     Download the training environment from [here](monitoring-exercises.zip), and extract the files. Open a terminal in the root of the extracted files so that docker can be started.
 
